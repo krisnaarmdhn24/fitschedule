@@ -25,6 +25,12 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final provider = context.watch<LatihanProvider>();
 
+    final total = provider.totalLatihan;
+    final selesai = provider.totalSelesai;
+    final belum = total - selesai;
+
+    final progres = total == 0 ? 0.0 : selesai / total;
+
     return Scaffold(
       appBar: AppBar(
         title: const Text(
@@ -59,13 +65,6 @@ class HomeScreen extends StatelessWidget {
               decoration: InputDecoration(
                 hintText: 'Cari nama latihan...',
                 prefixIcon: const Icon(Icons.search),
-                suffixIcon: IconButton(
-                  tooltip: 'Hapus pencarian',
-                  icon: const Icon(Icons.close),
-                  onPressed: () {
-                    provider.cari('');
-                  },
-                ),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(14),
                 ),
@@ -85,14 +84,94 @@ class HomeScreen extends StatelessWidget {
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
                       label: Text(kategori ?? 'Semua'),
-                      selected:
-                          provider.filterKategori == kategori,
+                      selected: provider.filterKategori == kategori,
                       onSelected: (_) {
                         provider.pilihKategori(kategori);
                       },
                     ),
                   ),
               ],
+            ),
+          ),
+
+          const SizedBox(height: 8),
+
+          // Ringkasan progres latihan
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const Text(
+                      'Progres Latihan',
+                      style: TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+
+                    const SizedBox(height: 16),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        _itemProgres(
+                          'Total',
+                          total.toString(),
+                          Icons.fitness_center,
+                        ),
+                        _itemProgres(
+                          'Selesai',
+                          selesai.toString(),
+                          Icons.check_circle_outline,
+                        ),
+                        _itemProgres(
+                          'Belum',
+                          belum.toString(),
+                          Icons.pending_actions,
+                        ),
+                      ],
+                    ),
+
+                    const SizedBox(height: 18),
+
+                    LinearProgressIndicator(
+                      value: progres,
+                      minHeight: 8,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+
+                    const SizedBox(height: 8),
+
+                    Text(
+                      total == 0
+                          ? 'Belum ada progres latihan'
+                          : '${(progres * 100).toStringAsFixed(0)}% latihan selesai',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+
+                    const Divider(height: 24),
+
+                    Row(
+                      children: [
+                        const Icon(Icons.monitor_weight_outlined),
+                        const SizedBox(width: 8),
+                        const Text('Total volume latihan'),
+                        const Spacer(),
+                        Text(
+                          '${provider.totalVolume}',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
             ),
           ),
 
@@ -115,6 +194,29 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
+  // Widget item ringkasan
+  Widget _itemProgres(
+    String judul,
+    String nilai,
+    IconData ikon,
+  ) {
+    return Column(
+      children: [
+        Icon(ikon, size: 24),
+        const SizedBox(height: 5),
+        Text(
+          nilai,
+          style: const TextStyle(
+            fontSize: 20,
+            fontWeight: FontWeight.bold,
+          ),
+        ),
+        Text(judul),
+      ],
+    );
+  }
+
+  // Tampilan daftar latihan
   Widget _isi(
     BuildContext context,
     LatihanProvider provider,
