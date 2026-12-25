@@ -1,3 +1,4 @@
+
 import 'package:flutter/foundation.dart';
 
 import '../models/latihan.dart';
@@ -14,33 +15,66 @@ class LatihanProvider extends ChangeNotifier {
   String _kataKunci = '';
   String? filterKategori;
 
+  // Pengaturan pengurutan.
+  String _urutan = 'Terbaru';
+
+  String get urutan => _urutan;
+
   bool get dataKosong => _semua.isEmpty;
 
-  // Daftar yang sudah disaring oleh pencarian dan filter kategori.
+  // Daftar yang sudah disaring dan diurutkan.
   List<Latihan> get daftarTampil {
-    return _semua.where((item) {
+    final hasil = _semua.where((item) {
       final cocokNama =
           item.nama.toLowerCase().contains(_kataKunci.toLowerCase());
+
       final cocokKategori =
           filterKategori == null || item.kategori == filterKategori;
+
       return cocokNama && cocokKategori;
     }).toList();
+
+    switch (_urutan) {
+      case 'Terlama':
+        hasil.sort((a, b) => a.tanggal.compareTo(b.tanggal));
+        break;
+
+      case 'Nama A-Z':
+        hasil.sort(
+          (a, b) => a.nama.toLowerCase().compareTo(b.nama.toLowerCase()),
+        );
+        break;
+
+      case 'Nama Z-A':
+        hasil.sort(
+          (a, b) => b.nama.toLowerCase().compareTo(a.nama.toLowerCase()),
+        );
+        break;
+
+      default:
+        hasil.sort((a, b) => b.tanggal.compareTo(a.tanggal));
+    }
+
+    return hasil;
   }
 
   int get totalLatihan => _semua.length;
 
-  int get totalSelesai => _semua.where((item) => item.selesai).length;
+  int get totalSelesai =>
+      _semua.where((item) => item.selesai).length;
 
-  // Volume hanya dihitung dari latihan yang sudah selesai.
   double get totalVolume => _semua
       .where((item) => item.selesai)
       .fold(0, (total, item) => total + item.volume);
 
   Map<String, double> get volumePerKategori {
     final hasil = <String, double>{};
+
     for (final item in _semua.where((item) => item.selesai)) {
-      hasil[item.kategori] = (hasil[item.kategori] ?? 0) + item.volume;
+      hasil[item.kategori] =
+          (hasil[item.kategori] ?? 0) + item.volume;
     }
+
     return hasil;
   }
 
@@ -63,20 +97,27 @@ class LatihanProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Mengubah urutan daftar latihan.
+  void ubahUrutan(String nilai) {
+    _urutan = nilai;
+    notifyListeners();
+  }
+
   Future<void> muatData() async {
     sedangMemuat = true;
     pesanError = null;
     notifyListeners();
+
     try {
       _semua = await _service.ambilSemua();
     } catch (e) {
       pesanError = 'Gagal memuat data: $e';
     }
+
     sedangMemuat = false;
     notifyListeners();
   }
 
-  // Mengembalikan true jika berhasil, false jika gagal.
   Future<bool> simpan(Latihan latihan) async {
     try {
       if (latihan.id == null) {
@@ -84,6 +125,7 @@ class LatihanProvider extends ChangeNotifier {
       } else {
         await _service.ubah(latihan);
       }
+
       await muatData();
       return true;
     } catch (e) {

@@ -28,7 +28,6 @@ class HomeScreen extends StatelessWidget {
     final total = provider.totalLatihan;
     final selesai = provider.totalSelesai;
     final belum = total - selesai;
-
     final progres = total == 0 ? 0.0 : selesai / total;
 
     return Scaffold(
@@ -96,7 +95,53 @@ class HomeScreen extends StatelessWidget {
 
           const SizedBox(height: 8),
 
-          // Ringkasan progres latihan
+          // Pengurutan latihan
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              children: [
+                const Icon(Icons.sort),
+                const SizedBox(width: 8),
+                const Text(
+                  'Urutkan:',
+                  style: TextStyle(fontWeight: FontWeight.w500),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: DropdownButton<String>(
+                    value: provider.urutan,
+                    isExpanded: true,
+                    underline: const SizedBox(),
+                    items: const [
+                      DropdownMenuItem(
+                        value: 'Terbaru',
+                        child: Text('Tanggal terbaru'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Terlama',
+                        child: Text('Tanggal terlama'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Nama A-Z',
+                        child: Text('Nama A-Z'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'Nama Z-A',
+                        child: Text('Nama Z-A'),
+                      ),
+                    ],
+                    onChanged: (nilai) {
+                      if (nilai != null) {
+                        provider.ubahUrutan(nilai);
+                      }
+                    },
+                  ),
+                ),
+              ],
+            ),
+          ),
+
+          // Ringkasan progres
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Card(
@@ -112,7 +157,6 @@ class HomeScreen extends StatelessWidget {
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-
                     const SizedBox(height: 16),
 
                     Row(
@@ -162,7 +206,7 @@ class HomeScreen extends StatelessWidget {
                         const Text('Total volume latihan'),
                         const Spacer(),
                         Text(
-                          '${provider.totalVolume}',
+                          provider.totalVolume.toStringAsFixed(1),
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                           ),
@@ -175,7 +219,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
 
-          const SizedBox(height: 8),
+          const SizedBox(height: 4),
 
           // Daftar latihan
           Expanded(
@@ -194,7 +238,7 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // Widget item ringkasan
+  // Item ringkasan progres
   Widget _itemProgres(
     String judul,
     String nilai,
