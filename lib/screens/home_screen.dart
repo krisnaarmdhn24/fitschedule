@@ -142,7 +142,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
 
-          // KARTU PROGRES LATIHAN
+          // PROGRES LATIHAN
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Card(
@@ -213,7 +213,7 @@ class HomeScreen extends StatelessWidget {
             ),
           ),
 
-          // KARTU TARGET LATIHAN MINGGUAN
+          // TARGET LATIHAN MINGGUAN
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Card(
@@ -342,6 +342,37 @@ class HomeScreen extends StatelessWidget {
         return LatihanCard(
           latihan: latihan,
           onStatus: (status) async {
+            // KONFIRMASI JIKA LATIHAN AKAN DISELESAIKAN.
+            if (status) {
+              final konfirmasi = await showDialog<bool>(
+                context: context,
+                builder: (dialogContext) {
+                  return AlertDialog(
+                    title: const Text('Konfirmasi Latihan'),
+                    content: const Text(
+                      'Apakah kamu yakin latihan ini sudah selesai?',
+                    ),
+                    actions: [
+                      TextButton(
+                        onPressed: () {
+                          Navigator.pop(dialogContext, false);
+                        },
+                        child: const Text('Batal'),
+                      ),
+                      FilledButton(
+                        onPressed: () {
+                          Navigator.pop(dialogContext, true);
+                        },
+                        child: const Text('Ya, Selesai'),
+                      ),
+                    ],
+                  );
+                },
+              );
+
+              if (konfirmasi != true) return;
+            }
+
             final messenger = ScaffoldMessenger.of(context);
 
             final berhasil = await provider.simpan(
