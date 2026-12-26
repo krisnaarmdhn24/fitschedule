@@ -10,6 +10,7 @@ import 'detail_screen.dart';
 import 'form_screen.dart';
 import 'statistik_screen.dart';
 import 'weekly_screen.dart';
+import 'riwayat_screen.dart';
 
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
@@ -49,6 +50,13 @@ class HomeScreen extends StatelessWidget {
             icon: const Icon(Icons.calendar_month_rounded),
             onPressed: () {
               _buka(context, const WeeklyScreen());
+            },
+          ),
+          IconButton(
+            tooltip: 'Riwayat latihan',
+            icon: const Icon(Icons.history_rounded),
+            onPressed: () {
+              _buka(context, const RiwayatScreen());
             },
           ),
         ],

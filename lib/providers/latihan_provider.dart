@@ -15,14 +15,13 @@ class LatihanProvider extends ChangeNotifier {
   String _kataKunci = '';
   String? filterKategori;
 
-  // Pengaturan pengurutan.
   String _urutan = 'Terbaru';
 
   String get urutan => _urutan;
 
   bool get dataKosong => _semua.isEmpty;
 
-  // Daftar yang sudah disaring dan diurutkan.
+  // Daftar latihan yang sudah difilter dan diurutkan.
   List<Latihan> get daftarTampil {
     final hasil = _semua.where((item) {
       final cocokNama =
@@ -38,22 +37,28 @@ class LatihanProvider extends ChangeNotifier {
       case 'Terlama':
         hasil.sort((a, b) => a.tanggal.compareTo(b.tanggal));
         break;
-
       case 'Nama A-Z':
         hasil.sort(
           (a, b) => a.nama.toLowerCase().compareTo(b.nama.toLowerCase()),
         );
         break;
-
       case 'Nama Z-A':
         hasil.sort(
           (a, b) => b.nama.toLowerCase().compareTo(a.nama.toLowerCase()),
         );
         break;
-
       default:
         hasil.sort((a, b) => b.tanggal.compareTo(a.tanggal));
     }
+
+    return hasil;
+  }
+
+  // Riwayat latihan yang sudah selesai.
+  List<Latihan> get daftarRiwayatSelesai {
+    final hasil = _semua.where((item) => item.selesai).toList();
+
+    hasil.sort((a, b) => b.tanggal.compareTo(a.tanggal));
 
     return hasil;
   }
@@ -80,10 +85,9 @@ class LatihanProvider extends ChangeNotifier {
 
   Latihan? cariById(int id) {
     for (final item in _semua) {
-      if (item.id == id) {
-        return item;
-      }
+      if (item.id == id) return item;
     }
+
     return null;
   }
 
@@ -97,7 +101,6 @@ class LatihanProvider extends ChangeNotifier {
     notifyListeners();
   }
 
-  // Mengubah urutan daftar latihan.
   void ubahUrutan(String nilai) {
     _urutan = nilai;
     notifyListeners();
