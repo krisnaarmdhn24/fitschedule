@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-
 import '../providers/latihan_provider.dart';
 import 'detail_screen.dart';
 
@@ -54,15 +53,11 @@ class _WeeklyScreenState extends State<WeeklyScreen> {
     if (awal.month == akhir.month &&
         awal.year == akhir.year) {
       return '${awal.day}–${akhir.day} '
-          '${namaBulan[awal.month - 1]} ${awal.year}';
+          '${_namaBulan[awal.month - 1]} ${awal.year}';
     }
 
-    return '${awal.day} ${namaBulan[awal.month - 1]} – '
-        '${akhir.day} ${namaBulan[akhir.month - 1]} ${akhir.year}';
-  }
-
-  String get namaBulan {
-    return _namaBulan[_awalMinggu.month - 1];
+    return '${awal.day} ${_namaBulan[awal.month - 1]} – '
+        '${akhir.day} ${_namaBulan[akhir.month - 1]} ${akhir.year}';
   }
 
   @override
@@ -262,9 +257,7 @@ class _WeeklyScreenState extends State<WeeklyScreen> {
                       latihan.selesai
                           ? Icons.check_circle
                           : Icons.chevron_right,
-                      color: latihan.selesai
-                          ? Colors.green
-                          : null,
+                      color: latihan.selesai ? Colors.green : null,
                     ),
                     onTap: latihan.id == null
                         ? null
