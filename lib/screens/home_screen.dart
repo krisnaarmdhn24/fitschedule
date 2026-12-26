@@ -141,6 +141,8 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
+
+          // KARTU PROGRES LATIHAN
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Card(
@@ -210,6 +212,56 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ),
+
+          // KARTU TARGET LATIHAN MINGGUAN
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Card(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      children: [
+                        const Icon(Icons.flag_rounded),
+                        const SizedBox(width: 8),
+                        const Expanded(
+                          child: Text(
+                            'Target Latihan Mingguan',
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ),
+                        Text(
+                          '${provider.latihanSelesaiMingguIni}/${provider.targetMingguan}',
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(height: 14),
+                    LinearProgressIndicator(
+                      value: provider.progresMingguan,
+                      minHeight: 9,
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    const SizedBox(height: 10),
+                    Text(
+                      provider.targetMingguanTercapai
+                          ? 'Target mingguan berhasil tercapai!'
+                          : 'Sisa ${provider.sisaTargetMingguan} latihan untuk mencapai target.',
+                      style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+
           const SizedBox(height: 4),
           Expanded(
             child: _isi(context, provider),

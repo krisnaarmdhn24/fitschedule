@@ -63,6 +63,7 @@ class LatihanProvider extends ChangeNotifier {
     return hasil;
   }
 
+  // Statistik latihan.
   int get totalLatihan => _semua.length;
 
   int get totalSelesai =>
@@ -83,6 +84,49 @@ class LatihanProvider extends ChangeNotifier {
     return hasil;
   }
 
+  // TARGET LATIHAN MINGGUAN.
+  int get targetMingguan => 3;
+
+  // Menghitung latihan selesai dari Senin sampai Minggu.
+  int get latihanSelesaiMingguIni {
+    final sekarang = DateTime.now();
+
+    final awalMinggu = DateTime(
+      sekarang.year,
+      sekarang.month,
+      sekarang.day,
+    ).subtract(Duration(days: sekarang.weekday - 1));
+
+    final akhirMinggu = awalMinggu.add(
+      const Duration(days: 7),
+    );
+
+    return _semua.where((item) {
+      return item.selesai &&
+          !item.tanggal.isBefore(awalMinggu) &&
+          item.tanggal.isBefore(akhirMinggu);
+    }).length;
+  }
+
+  // Menghitung sisa target latihan.
+  int get sisaTargetMingguan {
+    final sisa = targetMingguan - latihanSelesaiMingguIni;
+    return sisa > 0 ? sisa : 0;
+  }
+
+  // Menghitung persentase progres mingguan.
+  double get progresMingguan {
+    return (latihanSelesaiMingguIni / targetMingguan)
+        .clamp(0.0, 1.0)
+        .toDouble();
+  }
+
+  // Memeriksa apakah target sudah tercapai.
+  bool get targetMingguanTercapai {
+    return latihanSelesaiMingguIni >= targetMingguan;
+  }
+
+  // Mencari latihan berdasarkan ID.
   Latihan? cariById(int id) {
     for (final item in _semua) {
       if (item.id == id) return item;
@@ -91,21 +135,25 @@ class LatihanProvider extends ChangeNotifier {
     return null;
   }
 
+  // Pencarian latihan.
   void cari(String kataKunci) {
     _kataKunci = kataKunci;
     notifyListeners();
   }
 
+  // Filter kategori.
   void pilihKategori(String? kategori) {
     filterKategori = kategori;
     notifyListeners();
   }
 
+  // Mengubah urutan latihan.
   void ubahUrutan(String nilai) {
     _urutan = nilai;
     notifyListeners();
   }
 
+  // Memuat data dari database.
   Future<void> muatData() async {
     sedangMemuat = true;
     pesanError = null;
@@ -121,6 +169,7 @@ class LatihanProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Menambah atau mengubah latihan.
   Future<bool> simpan(Latihan latihan) async {
     try {
       if (latihan.id == null) {
@@ -137,6 +186,7 @@ class LatihanProvider extends ChangeNotifier {
     }
   }
 
+  // Menghapus latihan.
   Future<bool> hapus(int id) async {
     try {
       await _service.hapus(id);
