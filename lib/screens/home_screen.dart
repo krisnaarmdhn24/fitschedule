@@ -53,10 +53,8 @@ class HomeScreen extends StatelessWidget {
           ),
         ],
       ),
-
       body: Column(
         children: [
-          // Pencarian latihan
           Padding(
             padding: const EdgeInsets.all(12),
             child: TextField(
@@ -70,8 +68,6 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ),
-
-          // Filter kategori
           SizedBox(
             height: 48,
             child: ListView(
@@ -92,10 +88,7 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-
           const SizedBox(height: 8),
-
-          // Pengurutan latihan
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(
@@ -140,8 +133,6 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
-
-          // Ringkasan progres
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Card(
@@ -158,7 +149,6 @@ class HomeScreen extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: 16),
-
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceAround,
                       children: [
@@ -179,26 +169,20 @@ class HomeScreen extends StatelessWidget {
                         ),
                       ],
                     ),
-
                     const SizedBox(height: 18),
-
                     LinearProgressIndicator(
                       value: progres,
                       minHeight: 8,
                       borderRadius: BorderRadius.circular(10),
                     ),
-
                     const SizedBox(height: 8),
-
                     Text(
                       total == 0
                           ? 'Belum ada progres latihan'
                           : '${(progres * 100).toStringAsFixed(0)}% latihan selesai',
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
-
                     const Divider(height: 24),
-
                     Row(
                       children: [
                         const Icon(Icons.monitor_weight_outlined),
@@ -218,16 +202,12 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ),
-
           const SizedBox(height: 4),
-
-          // Daftar latihan
           Expanded(
             child: _isi(context, provider),
           ),
         ],
       ),
-
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () {
           _buka(context, const FormScreen());
@@ -238,7 +218,6 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // Item ringkasan progres
   Widget _itemProgres(
     String judul,
     String nilai,
@@ -260,7 +239,6 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  // Tampilan daftar latihan
   Widget _isi(
     BuildContext context,
     LatihanProvider provider,
