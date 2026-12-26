@@ -76,6 +76,7 @@ class HomeScreen extends StatelessWidget {
               ),
             ),
           ),
+
           SizedBox(
             height: 48,
             child: ListView(
@@ -96,7 +97,9 @@ class HomeScreen extends StatelessWidget {
               ],
             ),
           ),
+
           const SizedBox(height: 8),
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Row(
@@ -263,6 +266,7 @@ class HomeScreen extends StatelessWidget {
           ),
 
           const SizedBox(height: 4),
+
           Expanded(
             child: _isi(context, provider),
           ),
@@ -342,7 +346,7 @@ class HomeScreen extends StatelessWidget {
         return LatihanCard(
           latihan: latihan,
           onStatus: (status) async {
-            // KONFIRMASI JIKA LATIHAN AKAN DISELESAIKAN.
+            // KONFIRMASI PENYELESAIAN LATIHAN.
             if (status) {
               final konfirmasi = await showDialog<bool>(
                 context: context,
@@ -370,6 +374,9 @@ class HomeScreen extends StatelessWidget {
                 },
               );
 
+              // CEK CONTEXT SETELAH DIALOG.
+              if (!context.mounted) return;
+
               if (konfirmasi != true) return;
             }
 
@@ -379,6 +386,7 @@ class HomeScreen extends StatelessWidget {
               latihan.denganStatus(status),
             );
 
+            // CEK CONTEXT SETELAH PROSES SIMPAN.
             if (!context.mounted) return;
 
             messenger.showSnackBar(
