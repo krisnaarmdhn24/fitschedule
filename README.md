@@ -3,6 +3,14 @@
 FitShedule adalah aplikasi mobile berbasis Flutter
 untuk membantu pengguna mengatur jadwal latihan.
 
+## Identitas
+
+- Nama: krisna eka ramadhan
+- NIM: 701240107
+- Program Studi: Sistem Informasi
+- Universitas: UIN Sulthan Thaha Saifuddin Jambi
+- Mata Kuliah: Pemrograman Mobile
+- 
 ## Fitur Aplikasi
 - Menambahkan jadwal latihan.
 - Mengubah data latihan.
