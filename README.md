@@ -19,4 +19,82 @@ untuk membantu pengguna mengatur jadwal latihan.
 - Provider
 
 ## Platform
-Android
+Android# FitSchedule
+
+## 1. Deskripsi Aplikasi
+FitSchedule adalah aplikasi Android untuk mengelola jadwal latihan. Aplikasi ini membantu pengguna menambahkan jadwal, mencatat latihan yang telah selesai, melihat progres, dan memantau target latihan mingguan.
+
+## 2. Identitas Aplikasi
+- Nama Aplikasi: FitSchedule
+- Platform: Android
+- Framework: Flutter
+- Bahasa Pemrograman: Dart
+- Database: SQLite
+- State Management: Provider
+- Pengembang: [Nama Kamu]
+- Universitas: UIN Sulthan Thaha Saifuddin Jambi
+
+## 3. Fitur Aplikasi
+- Menambah, mengubah, melihat, dan menghapus latihan.
+- Mencari dan memfilter latihan.
+- Mengurutkan jadwal latihan.
+- Melihat progres latihan.
+- Melihat target latihan mingguan.
+- Melihat jadwal mingguan.
+- Melihat statistik latihan.
+- Melihat riwayat latihan.
+- Menyimpan data menggunakan SQLite.
+
+## 4. Screenshot Aplikasi
+
+1. Halaman Utama
+
+![Halaman Utama](screenshots/home.jpg)
+
+2. Form Latihan
+
+![Form Latihan](screenshots/form.jpg)
+
+3. Detail Latihan
+
+![Detail Latihan](screenshots/detail.jpg)
+4. Statistik Latihan
+
+![Statistik](screenshots/statistik.jpg)
+5. Jadwal Mingguan
+
+![Jadwal Mingguan](screenshots/weekly.jpg)
+
+6. Riwayat Latihan
+
+![Riwayat](screenshots/riwayat.jpg)
+
+## 5. Cara Menjalankan Aplikasi
+
+Clone repository:
+
+```bash
+git clone https://github.com/krisnaarmdhn24/fitschedule.git
+```
+
+Masuk ke folder proyek:
+
+```bash
+cd fitschedule
+```
+
+Install dependencies:
+
+```bash
+flutter pub get
+```
+
+Jalankan aplikasi:
+
+```bash
+flutter run
+```
+
+## 6. Link APK
+
+[Download FitSchedule APK](FitSchedule.apk)
