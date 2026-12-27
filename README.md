@@ -47,27 +47,25 @@ FitSchedule adalah aplikasi Android untuk mengelola jadwal latihan. Aplikasi ini
 
 ## 4. Screenshot Aplikasi
 
-1. Halaman Utama
+## Screenshot Aplikasi
 
-![Halaman Utama](screenshots/home.jpeg)
+### 1. Halaman Utama
+<img src="screenshots/home.jpeg" width="250">
 
-2. Form Latihan
+### 2. Form Latihan
+<img src="screenshots/form.jpeg" width="250">
 
-![Form Latihan](screenshots/form.jpeg)
+### 3. Detail Latihan
+<img src="screenshots/detail.jpeg" width="250">
 
-3. Detail Latihan
+### 4. Statistik Latihan
+<img src="screenshots/statistik.jpeg" width="250">
 
-![Detail Latihan](screenshots/detail.jpeg)
-4. Statistik Latihan
+### 5. Jadwal Mingguan
+<img src="screenshots/weekly.jpeg" width="250">
 
-![Statistik](screenshots/statistik.jpeg)
-5. Jadwal Mingguan
-
-![Jadwal Mingguan](screenshots/weekly.jpeg)
-
-6. Riwayat Latihan
-
-![Riwayat](screenshots/riwayat.jpeg)
+### 6. Riwayat Latihan
+<img src="screenshots/riwayat.jpeg" width="250">
 
 ## 5. Cara Menjalankan Aplikasi
 
