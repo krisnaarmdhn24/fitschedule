@@ -31,7 +31,7 @@ FitSchedule adalah aplikasi Android untuk mengelola jadwal latihan. Aplikasi ini
 - Bahasa Pemrograman: Dart
 - Database: SQLite
 - State Management: Provider
-- Pengembang: [Nama Kamu]
+- Pengembang: krisna eka ramadhan
 - Universitas: UIN Sulthan Thaha Saifuddin Jambi
 
 ## 3. Fitur Aplikasi
